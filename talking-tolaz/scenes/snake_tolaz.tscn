@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dyfdsya4hhnxv"]
+
+[ext_resource type="Script" uid="uid://b67353kwpfvg2" path="res://snake_tolaz.gd" id="1_oie5c"]
+[ext_resource type="Texture2D" uid="uid://d4f582bcx8ftx" path="res://assets/assets/grass.png" id="2_g5tqp"]
+[ext_resource type="PackedScene" uid="uid://c75t8norhda7q" path="res://stuff/snake_segment.tscn" id="2_sohjv"]
+[ext_resource type="PackedScene" uid="uid://thrsn5h5wqfc" path="res://stuff/hud.tscn" id="4_c7eu1"]
+[ext_resource type="Texture2D" uid="uid://bawbolr23hx43" path="res://assets/Screenshot from 2026-03-07 12-23-18.png" id="5_c7eu1"]
+
+[node name="snake tolaz" type="Node" unique_id=1136712905]
+script = ExtResource("1_oie5c")
+snake_scene = ExtResource("2_sohjv")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=283956882]
+texture_filter = 1
+offset_top = 40.0
+offset_right = 720.0
+offset_bottom = 1280.0
+texture = ExtResource("2_g5tqp")
+stretch_mode = 1
+
+[node name="HUD" parent="." unique_id=2000529705 instance=ExtResource("4_c7eu1")]
+
+[node name="MoveTimer" type="Timer" parent="." unique_id=374085076]
+wait_time = 0.001
+
+[node name="Food" type="Sprite2D" parent="." unique_id=145955326]
+position = Vector2(19, 23.000002)
+scale = Vector2(0.037533537, 0.020143872)
+texture = ExtResource("5_c7eu1")
+offset = Vector2(25, 25)
+
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]

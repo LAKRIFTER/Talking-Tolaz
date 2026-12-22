@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://thrsn5h5wqfc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_egv6r"]
+bg_color = Color(0, 0.6275614, 0.20612043, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=2000529705]
+
+[node name="score panel" type="Panel" parent="." unique_id=563782925]
+anchors_preset = -1
+anchor_right = 0.0069444445
+offset_right = 715.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_egv6r")
+metadata/_edit_use_anchors_ = true
+
+[node name="Score Label" type="Label" parent="." unique_id=182711006]
+offset_left = 313.0
+offset_top = 8.0
+offset_right = 382.0
+offset_bottom = 31.0
+size_flags_horizontal = 4
+text = "SCORE: 0"
+metadata/_edit_use_anchors_ = true

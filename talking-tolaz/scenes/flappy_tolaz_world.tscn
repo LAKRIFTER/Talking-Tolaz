@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cxa3mewuounap"]
+
+[ext_resource type="PackedScene" uid="uid://bnidd74hbegi6" path="res://scenes/character_body_2d.tscn" id="1_3uk6w"]
+[ext_resource type="Script" uid="uid://q5a3wx1k6ori" path="res://scenes/flappy_tolaz_world.gd" id="1_gketd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3uk6w"]
+size = Vector2(2163, 215)
+
+[node name="flappy tolaz world" type="Node2D" unique_id=2109065332]
+script = ExtResource("1_gketd")
+
+[node name="flying tolaz" parent="." unique_id=237428535 instance=ExtResource("1_3uk6w")]
+position = Vector2(81, 609)
+
+[node name="Timer" type="Timer" parent="." unique_id=919901972]
+one_shot = true
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1917287066]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=2095954616]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=322393090]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 3.825
+anchor_bottom = 3.95
+offset_right = 162.0
+offset_bottom = 181.0
+theme_override_font_sizes/font_size = 132
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1364706641]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1243192508]
+position = Vector2(661, 1392)
+shape = SubResource("RectangleShape2D_3uk6w")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1914035194]
+position = Vector2(352, -108)
+shape = SubResource("RectangleShape2D_3uk6w")
+
+[node name="Button" type="Button" parent="." unique_id=1416716714]
+z_index = 100
+offset_left = 508.0
+offset_top = 15.0
+offset_right = 703.0
+offset_bottom = 93.0
+theme_override_font_sizes/font_size = 51
+text = "	BACK"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

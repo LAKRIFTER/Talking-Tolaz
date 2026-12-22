@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bnidd74hbegi6"]
+
+[ext_resource type="Script" uid="uid://cjhumwxhcgm20" path="res://scripts/character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://c0l7qb2g8k5gp" path="res://assets/Screenshot from 2026-03-07 12-08-59.png" id="2_ghijl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44cfe"]
+size = Vector2(167.99998, 212.38934)
+
+[node name="flying tolaz" type="CharacterBody2D" unique_id=237428535]
+position = Vector2(11, -1)
+script = ExtResource("1_ij6vw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775829331]
+position = Vector2(-10.100002, -3.237999)
+scale = Vector2(0.24134618, 0.19236511)
+texture = ExtResource("2_ghijl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1967893050]
+position = Vector2(-10.199999, -3)
+scale = Vector2(0.3, 0.226)
+shape = SubResource("RectangleShape2D_44cfe")

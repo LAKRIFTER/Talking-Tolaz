@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dk4xiu0k7fx5t"]
+
+[ext_resource type="Script" uid="uid://b3dtm2imkfmvb" path="res://tubes.gd" id="1_xhr5a"]
+[ext_resource type="Texture2D" uid="uid://bawbolr23hx43" path="res://assets/Screenshot from 2026-03-07 12-23-18.png" id="2_yt65g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v80in"]
+size = Vector2(78, 3166.629)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8xfu"]
+size = Vector2(78, 3088.4097)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhr5a"]
+size = Vector2(81, 229)
+
+[node name="tubes" type="Node2D" unique_id=1085524410]
+position = Vector2(-1, -350)
+script = ExtResource("1_xhr5a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2046687107]
+position = Vector2(0, -823.1249)
+scale = Vector2(0.103887394, 1.686151)
+texture = ExtResource("2_yt65g")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=616307586]
+position = Vector2(-0.12500155, 1678.625)
+scale = Vector2(0.104222514, 1.5832735)
+texture = ExtResource("2_yt65g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=988203304]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1709994326]
+position = Vector2(0, 1678.5381)
+scale = Vector2(1, 0.69503695)
+shape = SubResource("RectangleShape2D_v80in")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1225523170]
+position = Vector2(0, -823.03)
+scale = Vector2(1, 0.75894713)
+shape = SubResource("RectangleShape2D_o8xfu")
+
+[node name="Score" type="Area2D" parent="." unique_id=1471592052]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Score" unique_id=2113840184]
+position = Vector2(0.5, 462.5)
+shape = SubResource("RectangleShape2D_xhr5a")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Score" to="." method="_on_score_body_entered"]
